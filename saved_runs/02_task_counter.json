@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "case_id": "task_counter",
+  "request": "Investigate this program and explain the most important result to a beginner.",
+  "model": "claude-opus-5-5",
+  "started_at": "2026-12-06T20:16:39+00:00",
+  "duration_seconds": 8.1,
+  "outcome": "report",
+  "problem": null,
+  "limits": {
+    "model_calls": 5,
+    "tool_runs": 4
+  },
+  "used": {
+    "model_calls": 3,
+    "tool_runs": 2
+  },
+  "usage": {
+    "input_tokens": 8,
+    "output_tokens": 722,
+    "cache_creation_input_tokens": 917,
+    "cache_read_input_tokens": 10413
+  },
+  "steps": [
+    {
+      "model_call": 1,
+      "action": "inspect_case",
+      "case_id": "task_counter",
+      "reason": "I need to read the requirements, code and tests before running anything.",
+      "detail": {
+        "case_id": "task_counter",
+        "requirements": [
+          "Input is a list of dictionaries, each containing a boolean done field.",
+          "Return the number of tasks with done equal to True.",
+          "Return zero for an empty list.",
+          "A false done value must not be counted."
+        ],
+        "source_code": "def count_completed(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n",
+        "test_code": "from sample_code.task_counter import count_completed\n\n\ndef test_empty_task_list():\n    assert count_completed([]) == 0\n\n\ndef test_mixed_task_list():\n    tasks = [{\"done\": True}, {\"done\": False}, {\"done\": True}]\n    assert count_completed(tasks) == 2\n\n\ndef test_incomplete_tasks_not_counted():\n    assert count_completed([{\"done\": False}]) == 0\n"
+      },
+      "status": "executed",
+      "result": "Returned 4 written requirements, the source code (2 lines) and the supplied tests (3 tests).",
+      "next": "The app sent this result back to Pip, who reads it and chooses the next action. Left: 3 of 4 tool runs, 4 of 5 model calls.",
+      "number": 1
+    },
+    {
+      "model_call": 2,
+      "action": "run_checks",
+      "case_id": "task_counter",
+      "reason": "The code looks like it counts only done tasks, so I want the real test results to confirm.",
+      "detail": {
+        "case_id": "task_counter",
+        "status": "passed",
+        "exit_code": 0,
+        "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+        "output": "...                                                                      [100%]\n3 passed in 0.00s\n"
+      },
+      "status": "executed",
+      "result": "All 3 supplied tests passed. (tool status: passed, exit code: 0)",
+      "next": "The app sent this result back to Pip, who reads it and chooses the next action. Left: 2 of 4 tool runs, 3 of 5 model calls.",
+      "number": 2
+    },
+    {
+      "model_call": 3,
+      "action": "final_report",
+      "case_id": "task_counter",
+      "reason": "",
+      "status": "accepted",
+      "result": "The app checked the report against the evidence: Pip's test status (all_passed) matches the real test result, and 1 quoted line(s) were found word for word in the real test output.",
+      "detail": null,
+      "next": "The run ends here and the report is shown below.",
+      "number": 3
+    }
+  ],
+  "notes": [],
+  "inspection": {
+    "requirements": [
+      "Input is a list of dictionaries, each containing a boolean done field.",
+      "Return the number of tasks with done equal to True.",
+      "Return zero for an empty list.",
+      "A false done value must not be counted."
+    ],
+    "source_path": "sample_code/task_counter.py",
+    "tests_path": "tests/test_task_counter.py"
+  },
+  "checks": {
+    "status": "all_passed",
+    "headline": "All 3 supplied tests passed.",
+    "tool_status": "passed",
+    "exit_code": 0,
+    "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+    "summary_line": "3 passed in 0.00s",
+    "counts": {
+      "passed": 3,
+      "failed": 0,
+      "errors": 0
+    },
+    "failed_tests": [],
+    "output": "...                                                                      [100%]\n3 passed in 0.00s\n"
+  },
+  "report": {
+    "requirement_meaning": "The function should count only the tasks marked as done, and tasks marked not done must be left out of the count.",
+    "evidence_meaning": "All three supplied tests ran, and each one got the answer it expected. None failed.",
+    "finding": "All the supplied checks passed and no defect was confirmed. The line `return sum(1 for task in tasks if task[\"done\"])` adds 1 for each task whose done value is True.",
+    "answer": "Case closed for now: all 3 supplied tests passed, so `count_completed` handles an empty list, a mixed list and a list with only unfinished tasks as the requirements ask.",
+    "next_step": "You could add a test with a list where every task is done, such as two tasks that are both done, and check that it returns 2. That case is untested, not broken.",
+    "developer_decision": "You decide what should happen if a task has no done field, because the requirements don't say. Right now the code would raise a KeyError (a missing-key error) in that case.",
+    "limitation": "Passing tests only show that these three examples work. Inputs the tests don't try, such as unusual data, were not checked.",
+    "test_status": "all_passed",
+    "next_step_kind": "add_tests",
+    "requirement_numbers": [
+      2,
+      4
+    ],
+    "evidence_lines": [
+      "3 passed in 0.00s"
+    ],
+    "glossary": [
+      {
+        "term": "test",
+        "meaning": "A small piece of code that runs the program with an example and checks that the answer is right."
+      },
+      {
+        "term": "pytest",
+        "meaning": "A tool that runs Python tests and reports which ones passed or failed."
+      },
+      {
+        "term": "KeyError",
+        "meaning": "The error Python gives when you look up a dictionary key that isn't there."
+      }
+    ],
+    "evidence_lines_chosen_by": "model"
+  },
+  "saved": {
+    "title": "task_counter · default request · all supplied tests pass",
+    "note": "All 3 supplied tests pass, and Pip does not invent a bug: the extra test it suggests is described as untested, not broken. The remark about `KeyError` is Pip's reading of the code, not something a tool returned. Requirement 1 says every task has a `done` field, so a task without one is outside the written requirements.",
+    "recorded_by": "scripts/record_saved_run.py (a real run against the live model)"
+  }
+}
