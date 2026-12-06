@@ -101,16 +101,17 @@ Without `--save` the run is only printed. The script reads the key from the `ANT
 
 These are the steps as they were in December 2026. The labels on the site may change.
 
-1. Push this repository to GitHub. A public repository gives a public app.
+1. Push this repository to GitHub. It can be public or private.
 2. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub account that owns the repository. Only someone with admin rights on the repository can deploy it.
-3. Choose **Create app** and then the option for an app that already exists in a GitHub repository.
-4. Enter the repository, the branch `main` and the main file path `app.py`. A custom address such as `detective-pip` can be chosen here.
-5. Open **Advanced settings**. Choose Python 3.12. Paste this into **Secrets**, with the real key between the quotes:
+3. Only if the repository is private: click your GitHub username in the upper-left corner and choose **Settings → Linked accounts**. Under "Source control", click **Connect here** and then **Authorize streamlit**. To read a private repository, Streamlit adds a read-only deploy key to it, and GitHub notifies the repository's admins about the new key.
+4. Choose **Create app** and then the option for an app that already exists in a GitHub repository.
+5. Enter the repository, the branch `main` and the main file path `app.py`. A custom address such as `detective-pip` can be chosen here.
+6. Open **Advanced settings**. Choose Python 3.12. Paste this into **Secrets**, with the real key between the quotes:
    ```
    ANTHROPIC_API_KEY = "..."
    ```
-6. Deploy, then open the address in a private browser window (signed out). Run `calculator`: the report must say "1 of 7 supplied tests failed (6 passed)". Run `task_counter`: it must say "All 3 supplied tests passed."
-7. Under the app's **Settings → Sharing**, choose "This app is public and searchable".
+7. Deploy. Then open the app's **Settings → Sharing** and choose "This app is public and searchable". An app from a private repository starts out private: only people who were invited can open it, and they have to sign in. An app from a public repository is public from the start.
+8. Open the address in a private browser window (signed out). Run `calculator`: the report must say "1 of 7 supplied tests failed (6 passed)". Run `task_counter`: it must say "All 3 supplied tests passed."
 
 Later pushes to `main` update the app. The key can be changed under the app's **Settings → Secrets**. An app that has had no visitors for a while goes to sleep and shows a wake-up button to the next visitor, so open it shortly before it is graded.
 

@@ -7,12 +7,15 @@ Most of the code and the first drafts of the documents were written with an AI c
 ## A · Before deploying
 
 - [ ] **1. Canvas.** Both teammates join the same group for this assignment in Canvas.
-- [ ] **2. GitHub.** The owner of the repository opens **Settings → Collaborators → Add people** and enters the teammate's GitHub username. The teammate accepts the invitation and clones the repository. The teammate does not need the API key: the checks (`python -m pytest checks`) and the replays work without one, and live runs can be tried on the public app.
+- [ ] **2. GitHub.** The repository is <https://github.com/emmmum/developer-buddy>. It is private. The teammate was invited as a collaborator on 6 Dec 2026 and accepts the invitation at <https://github.com/emmmum/developer-buddy/invitations>, then clones the repository. An invitation that is not accepted expires after seven days. The owner can send a new one under **Settings → Collaborators**. The teammate does not need the API key: the checks (`python -m pytest checks`) and the replays work without one, and live runs can be tried on the public app.
 - [ ] **3. Ask the instructor about the model.** The assignment says "No need to buy a subscription for this project", and its paragraph on Gemini says "do not enable paid billing for this assignment". This app uses the Anthropic Claude API with a key the team already had. A live run costs about 4 US cents (measured on 6 Dec 2026). Ask early whether that is acceptable. If it is not, the model integration is one file, `model_client.py`, and the saved runs, the screenshots and the check records would have to be made again with the new model.
 
 ## B · Deploy
 
-- [ ] **4. Deploy on Streamlit Community Cloud.** Follow "Deploying on Streamlit Community Cloud" in the [README](../README.md). Only someone with admin rights on the repository can deploy it. On a personal repository that is its owner. The key goes into the app's **Secrets** and nowhere else. Under **Settings → Sharing**, choose "This app is public and searchable".
+- [ ] **4. Deploy on Streamlit Community Cloud.** Follow "Deploying on Streamlit Community Cloud" in the [README](../README.md). Only someone with admin rights on the repository can deploy it. On a personal repository that is its owner. The key goes into the app's **Secrets** and nowhere else.
+  - The repository is private, so Streamlit first needs access to private repositories (README step 3).
+  - After deploying, choose "This app is public and searchable" under **Settings → Sharing** (README step 7). An app from a private repository starts out private, and the instructor could not open it.
+  - Streamlit allows one private app at a time. If it refuses to deploy for that reason, make the other private app public or delete it.
 - [ ] **5. First look, signed out.** Open the address in a private browser window.
   - Leave the program on `calculator` and press **Run my buddy**. The report must say "1 of 7 supplied tests failed (6 passed)."
   - Choose `task_counter` and press **Run my buddy**. The report must say "All 3 supplied tests passed."
@@ -44,7 +47,8 @@ Most of the code and the first drafts of the documents were written with an AI c
 - [ ] **9. The notes on the six saved runs.** The replay page shows a "Developers' note, added after reading this run" for each saved run. The six notes were drafted with the AI assistant. Open each replay, read the run and then its note, and keep, reword or shorten the note. The texts are `saved.title` and `saved.note` at the end of each file in `saved_runs/`. Change nothing else in those files: the rest is the record of a real run.
 - [ ] **10. The hand-checks.** Repeat the nine rows of "How to repeat the hand-checks" at the end of [`scenario_checks.md`](scenario_checks.md). It takes about five minutes. The sections "Check of Pip's suggestion against the requirements" in that file rest on these results, so read them too and change what you do not agree with.
 - [ ] **11. The report.** In [`report.md`](report.md):
-  - Fill in the blanks: the public URL, the source repository, the backup video, the team members and their contributions, the classmate's feedback and your change, and the line "Repeated by hand on the public app".
+  - Fill in the blanks: the public URL, the backup video, the team members and their contributions, the classmate's feedback and your change, and the line "Repeated by hand on the public app".
+  - The repository link carries the note "private for now". Before handing in, replace the note with what is true then: remove it if the repository is public, or write "private, ZIP attached" (see step 13).
   - Three items are marked DRAFT: the sentence about the AI coding assistant, "One thing your buddy does well" and "One thing you would not trust it to decide". Rewrite them in your own words or confirm them, then remove the marks.
   - Say truthfully who did what, including the use of the AI coding assistant. Check the course's policy on AI tools first, or ask the instructor.
   - The six boxes under "Submission check" are empty on purpose. Tick each one only after you have seen it yourself on the public app. Checked so far, on a developer's computer on 6 Dec 2026: both required cases work through the tool loop, the replay is labeled, and no file in the repository contains a key.
@@ -55,7 +59,9 @@ Most of the code and the first drafts of the documents were written with an AI c
 
 - [ ] **13. Hand in.**
   - First line: the public `https://….streamlit.app` address (not a GitHub or localhost address) and one sentence on what to click. For example: "Press Run my buddy, then choose task_counter and press it again."
-  - The link to this repository, or a ZIP if the repository is private.
+  - The source code. The repository is private, so choose one of these:
+    - Make it public shortly before handing in: on GitHub, **Settings → General → Danger Zone → Change repository visibility**. Then the link is enough. The commit history becomes public too, with the authors' e-mail addresses.
+    - Keep it private and attach a ZIP. Make it with `git archive --format=zip --prefix=developer-buddy/ --output ../developer-buddy.zip HEAD`, or with **Code → Download ZIP** on GitHub. Do not zip the project folder by hand: it contains `.streamlit/secrets.toml` with the real key.
   - The report as a PDF, three pages at most.
   - The video.
   - No key anywhere: not in the files, the screenshots, the video or the text of the submission.
