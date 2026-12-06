@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#2F4B8F"
+
+[client]
+# Visitors get the page without Streamlit's developer menu (rerun, clear cache, deploy).
+toolbarMode = "viewer"
+# If the page itself ever crashes, a visitor sees a short generic message.
+# The full error goes to the app log, where only the app owners can read it.
+showErrorDetails = "type"
+
+[browser]
+gatherUsageStats = false
