@@ -2,7 +2,7 @@
 
 ## Click-and-try details
 
-- **Public app URL:** `https://____________________.streamlit.app`
+- **Public app URL:** <https://developer-pip.streamlit.app/>
 - **What should the instructor click?** Press **Run my buddy** (the program is `calculator`). Then choose `task_counter` and press it again to compare.
 - **Mode:** live LLM. The labeled **Replay a saved run** page is a supplement. **Model/provider and model identifier:** Anthropic Claude API, `claude-opus-5-5`, low effort setting (SDK `anthropic==2.17.0`), with the team's own key kept in the platform's Secrets.
 - **Source repository:** <https://github.com/emmmum/developer-buddy> **Backup video:** ____________________
@@ -28,7 +28,7 @@
 
 ## Five check records
 
-First pass on 6 Dec 2026: the app on a developer's computer with the real model, clicks made by a browser script. Full records and screenshots: `docs/scenario_checks.md`. **Repeated by hand on the public app:** ☐ by ____________ on ____________
+First pass on 6 Dec 2026: the app on a developer's computer with the real model, clicks made by a browser script. Full records and screenshots: `docs/scenario_checks.md`. Repeated on the public app on 7 Dec 2026 by the same kind of script: records 1 to 4 pass, with 3b to 3d typed into the request box. **Repeated by hand on the public app:** ☐ by ____________ on ____________
 
 1. **Calculator investigation.** *Input:* `calculator`, default request. *Expected:* both tools, then the real status (by hand: `1 failed, 6 passed`). *Observed:* `inspect_case`, `run_checks`, report. "1 of 7 supplied tests failed (6 passed)." The finding names `test_fractional_division` and line 18. The next step is tagged "Behavior change". *Evidence:* screenshots 03 and 04. **Pass.**
 2. **Working task_counter comparison.** *Input:* `task_counter`, default request, same session. *Expected:* the calculator result disappears, all 3 tests pass, no bug is invented. *Observed:* the page was emptied when the program changed. "All 3 supplied tests passed." The finding is tagged "Supplied checks passed · no defect confirmed", the next step "Add tests". *Evidence:* screenshots 05, 06 and 09. **Pass.**

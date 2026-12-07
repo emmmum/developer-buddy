@@ -11,7 +11,7 @@ Detective Pip helps a beginner investigate a small classroom Python program: Pip
 
 ## Try it
 
-**Public app:** `https://____________________.streamlit.app` (to be filled in after deployment)
+**Public app:** <https://developer-pip.streamlit.app/>
 
 **What to click:** leave the program on `calculator` and press **Run my buddy**. Read the activity trace and the case report. Then choose `task_counter` and press **Run my buddy** again to compare a program whose tests all pass.
 

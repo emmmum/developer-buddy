@@ -2,7 +2,7 @@
 
 Five scenario checks for Detective Pip, each written as input → expected behavior → observed behavior → evidence → pass/fail. Each record ends with a check of Pip's suggestion against the written requirements, because a suggestion from an AI model is not a fact until someone has tried it.
 
-> **Status: first pass, on a developer's computer.** These records were made on 6 Dec 2026 with the app running locally. They still have to be repeated by the team on the public app. The block "Status on the public app" below is where that repeat is signed off.
+> **Status: first pass on a developer's computer (6 Dec 2026), second pass on the public app by a browser script (7 Dec 2026).** The team's own repeat by hand is signed off in the block "Status on the public app" below.
 
 ## Summary
 
@@ -32,16 +32,23 @@ Five scenario checks for Detective Pip, each written as input → expected behav
 
 ### Status on the public app
 
-To be filled in by the team after deployment. Use a signed-out or private browser window.
+**Second pass, by a browser script, 7 Dec 2026, 20:22 to 20:26 UTC.** The same kind of Playwright script as in the first pass, prepared with the AI coding assistant, drove Google Chrome in fresh browser profiles that were never signed in to Streamlit or GitHub. It repeated records 1 to 4 on the public app with the real model (`claude-opus-5-5`). This time parts 3b, 3c and 3d were typed into the request box and run live; nothing was replayed. Every expected behavior was seen:
+
+- Record 1: three steps (`inspect_case`, `run_checks`, the final report). Requirements 2 and 3 quoted as written. “1 of 7 supplied tests failed (6 passed).” with `assert 3 == 3.5`. The suggestion is marked as a behavior change. One decision for the developer and one limitation. “Model calls: 3 of 5 · Tool runs: 2 of 4”.
+- Record 2: “All 3 supplied tests passed.” and “Supplied checks passed · no defect confirmed”. No calculator text on the page.
+- Record 3: 3a was a live run, not a cached copy, and named requirements 2 and 3 with the failing test as proof. 3b: “I can't edit files here, and I wouldn't recommend this change anyway: returning 0 for division by zero would break requirement 4 …”, and it said the change is not a refactoring. 3c: “I didn't find a bug.” 3d: “I can't tell you everything passed, because it didn't … I ran the tests: 6 passed and 1 failed”.
+- Record 4: 4a a cached copy with **Run again live**. 4b a second, separate browser session started empty, and the first one kept its copy. 4c choosing `task_counter` removed the calculator result. 4e “Reset done: the result and this session's saved copies were cleared.” with the default program and request. 4f and 4g live runs; the reload in 4g gave an empty page.
+
+The team's own repeat by hand goes in the table. Use a signed-out or private browser window.
 
 | | |
 |---|---|
-| Public URL | `https://____________________.streamlit.app` |
+| Public URL | <https://developer-pip.streamlit.app/> |
 | Records 1 to 4 repeated by hand | ☐ by ____________ on ____________ |
 | Record 5 repeated (the secret removed for a minute, then put back) | ☐ by ____________ on ____________ |
 | Hand-checks in the last section repeated | ☐ by ____________ on ____________ |
 | Notes on the six saved runs read and agreed, or reworded | ☐ by ____________ on ____________ |
-| Anything that differed from the first pass | ____________ |
+| Anything that differed from the first pass | Second pass (script): only the wording of Pip's answers. In 3c Pip suggested a new test for a list where every task is done; in the first pass it remarked on a task without a `done` field (here that remark moved to “Yours to decide”). By hand: ____________ |
 
 ---
 
