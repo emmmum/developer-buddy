@@ -31,16 +31,11 @@ Most of the code and the first drafts of the documents were written with an AI c
   - If the page says "Live runs are paused", this browser session has used its 10 live runs. Reload the page to go on.
   - Record 5: only part 5a can be repeated on the public app. Remove the key under **Settings → Secrets**, wait about a minute and run once. The page must say "Pip's AI model is not connected" and offer the replay. **Then put the key back and run once more to see a live run.** The assignment says: "Restore the live configuration before submission."
 - [ ] **7. Classmate try-out.** Give one classmate (not your teammate) the address and nothing else. Ask them to open it in a private window, to use the app without help, and to say what confused them. This is also the repeat of the signed-out check that the assignment asks for. Write down one confusing part. Make one change that answers it, usually a text or a label in `app.py`. Run `python -m pytest checks`, because a check that compares page texts may need the new wording. Push, and look at the public app again.
-- [ ] **8. Two-minute video.** Record it after step 7, so that it shows the final app. Keep the Secrets page and the key out of the picture. A possible plan:
-
-  | From | What to show |
-  |---|---|
-  | 0:00 | The public address in a private window, the title and the two-sentence description. |
-  | 0:10 | `calculator`, **Run my buddy**. The status box while Pip works. The activity trace: action, reason, tool result, what happens next. The report in four parts, the excerpt with `assert 3 == 3.5`, and the "Observed" and "Suggestion" badges. |
-  | 0:55 | Choose `task_counter`: the old result disappears. Run it: "All 3 supplied tests passed", "no defect confirmed". |
-  | 1:20 | Press **Run my buddy** again: "Cached copy". Then press **Reset**. |
-  | 1:35 | **Replay a saved run**: the label "REPLAY of a saved run … not a fresh run" and the developers' note of the first saved run. |
-  | 1:55 | The line "Model calls: 3 of 5 · Tool runs: 2 of 4". |
+- [ ] **8. Two-minute video.** The narration, the shot list and the way the video is made are in [`video_script.md`](video_script.md).
+  - Done on 6 Dec 2026: a silent draft, 1:44 long, recorded on the local copy of the app and labeled "DRAFT". It is on the developer's computer, not in the repository.
+  - Still needed: one teammate reads the narration and records it on a phone ("How to record the voice" in that file), and the app has its public address (step 4).
+  - The final take is recorded on the public app after step 7, so that it shows the final app. Keep the Secrets page and the key out of the picture.
+  - Read the narration before recording it and change what you do not agree with. Then go through the list "Before the video is handed in" in that file.
 
 ## D · Read, check and finish the documents
 
@@ -50,7 +45,7 @@ Most of the code and the first drafts of the documents were written with an AI c
   - Fill in the blanks: the public URL, the backup video, the team members and their contributions, the classmate's feedback and your change, and the line "Repeated by hand on the public app".
   - The repository link carries the note "private for now". Before handing in, replace the note with what is true then: remove it if the repository is public, or write "private, ZIP attached" (see step 13).
   - Three items are marked DRAFT: the sentence about the AI coding assistant, "One thing your buddy does well" and "One thing you would not trust it to decide". Rewrite them in your own words or confirm them, then remove the marks.
-  - Say truthfully who did what, including the use of the AI coding assistant. Check the course's policy on AI tools first, or ask the instructor.
+  - Say truthfully who did what, including the use of the AI coding assistant and how the video was made (see [`video_script.md`](video_script.md)). Check the course's policy on AI tools first, or ask the instructor.
   - The six boxes under "Submission check" are empty on purpose. Tick each one only after you have seen it yourself on the public app. Checked so far, on a developer's computer on 6 Dec 2026: both required cases work through the tool loop, the replay is labeled, and no file in the repository contains a key.
   - The limit is three pages. At 11 pt with one-inch margins the draft is about 2¾ pages, so check the length again after filling in the blanks. If it runs over, shorten check record 3 or the trace first. The full versions are in `scenario_checks.md`.
 - [ ] **12. The README.** Put the public address under "Try it".

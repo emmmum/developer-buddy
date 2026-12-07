@@ -127,6 +127,7 @@ Later pushes to `main` update the app. The key can be changed under the app's **
 - [`docs/scenario_checks.md`](docs/scenario_checks.md): the five scenario checks with their evidence.
 - [`docs/report.md`](docs/report.md): the submission report.
 - [`docs/team_todo.md`](docs/team_todo.md): what the team still has to do before submitting.
+- [`docs/video_script.md`](docs/video_script.md): the narration and the plan for the two-minute backup video.
 
 ## Team
 
