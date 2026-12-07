@@ -5,8 +5,8 @@
 - **Public app URL:** <https://developer-pip.streamlit.app/>
 - **What should the instructor click?** Press **Run my buddy** (the program is `calculator`). Then choose `task_counter` and press it again to compare.
 - **Mode:** live LLM. The labeled **Replay a saved run** page is a supplement. **Model/provider and model identifier:** Anthropic Claude API, `claude-opus-5-5`, low effort setting (SDK `anthropic==2.17.0`), with the team's own key kept in the platform's Secrets.
-- **Source repository:** <https://github.com/emmmum/developer-buddy> **Backup video:** ____________________
-- **Team members and each person's contribution:** ____________ : ____________________. ____________ : ____________________. *(DRAFT, to confirm or rewrite:)* An AI coding assistant (Claude Code) wrote most of the code, the automated checks and the first drafts of these documents. We ____________________.
+- **Source repository:** <https://github.com/emmmum/developer-buddy> **Backup video:** `detective_pip.mp4` (1:50), handed in with this report
+- **Team members and each person's contribution:** ____________ : ____________________. ____________ : ____________________. *(DRAFT, to confirm or rewrite:)* An AI coding assistant (Claude Code) wrote most of the code, the automated checks and the first drafts of these documents. Yifan read the narration; the assistant recorded the video in one take on the public app with a script that moves the pointer, and edited it (voice 1.1 times as fast at the same pitch, breaths turned down, pauses shortened). We ____________________.
 
 ## Design
 

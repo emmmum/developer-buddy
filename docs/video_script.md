@@ -57,8 +57,8 @@ The times are from the silent draft, which was paced by an estimate of 135 words
 
 ## Before the video is handed in
 
-- [ ] The take was recorded on the public `streamlit.app` address, after the classmate's change (to-do step 7), and the address is readable in the picture.
-- [ ] The video is not longer than two minutes.
+- [x] The take was recorded on the public `streamlit.app` address, after the classmate's change (to-do step 7), and the address is readable in the picture. (7 Dec 2026, `developer-pip.streamlit.app`)
+- [x] The video is not longer than two minutes. (1:50)
 - [ ] The Secrets page and the key are not in the picture.
 - [ ] The labels are readable: "Live run", "Cached copy" and "REPLAY of a saved run · … · not a fresh run".
 - [ ] The report says who read the narration and how the video was made (to-do step 11).
