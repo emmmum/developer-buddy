@@ -6,7 +6,7 @@ Most of the code and the first drafts of the documents were written with an AI c
 
 ## A · Before deploying
 
-- [ ] **1. Canvas.** Since 7 Dec 2026 Yifan does this assignment alone: the teammate finished his own. Check that Canvas lets you hand in alone (leave or skip the group), and ask the instructor if a team was required.
+- [x] **1. Canvas.** The instructor allows individual work. Since 7 Dec 2026 Yifan does this assignment alone: the teammate finished his own. Check that Canvas lets you hand in alone (leave or skip the group), and ask the instructor if a team was required.
 - [x] **2. GitHub.** No longer needed: Yifan works alone since 7 Dec 2026. The repository is <https://github.com/emmmum/developer-buddy>. It has been public since 7 Dec 2026. The teammate was invited as a collaborator on 6 Dec 2026 and accepts the invitation at <https://github.com/emmmum/developer-buddy/invitations>, then clones the repository. An invitation that is not accepted expires after seven days. The owner can send a new one under **Settings → Collaborators**. The teammate does not need the API key: the checks (`python -m pytest checks`) and the replays work without one, and live runs can be tried on the public app.
 - [x] **3. The model.** Decided on 7 Dec 2026: the team keeps the Anthropic Claude API with the key it already had, and does not ask the instructor first. The assignment says "No need to buy a subscription for this project", and its paragraph on Gemini says "do not enable paid billing for this assignment". A live run costs about 4 US cents (measured on 6 Dec 2026). If the instructor objects later, the model integration is one file, `model_client.py`, and the saved runs, the screenshots and the check records would have to be made again with the new model.
 
@@ -38,15 +38,15 @@ Most of the code and the first drafts of the documents were written with an AI c
 
 ## D · Read, check and finish the documents
 
-- [ ] **9. The notes on the six saved runs.** The replay page shows a "Developers' note, added after reading this run" for each saved run. The six notes were drafted with the AI assistant. Open each replay, read the run and then its note, and keep, reword or shorten the note. The texts are `saved.title` and `saved.note` at the end of each file in `saved_runs/`. Change nothing else in those files: the rest is the record of a real run.
-- [ ] **10. The hand-checks.** Repeat the nine rows of "How to repeat the hand-checks" at the end of [`scenario_checks.md`](scenario_checks.md). It takes about five minutes. The sections "Check of Pip's suggestion against the requirements" in that file rest on these results, so read them too and change what you do not agree with.
-- [ ] **11. The report.** In [`report.md`](report.md):
+- [x] **9. The notes on the six saved runs.** The replay page shows a "Developers' note, added after reading this run" for each saved run. The six notes were drafted with the AI assistant. Open each replay, read the run and then its note, and keep, reword or shorten the note. The texts are `saved.title` and `saved.note` at the end of each file in `saved_runs/`. Change nothing else in those files: the rest is the record of a real run.
+- [x] **10. The hand-checks.** Repeat the nine rows of "How to repeat the hand-checks" at the end of [`scenario_checks.md`](scenario_checks.md). It takes about five minutes. The sections "Check of Pip's suggestion against the requirements" in that file rest on these results, so read them too and change what you do not agree with.
+- [x] **11. The report.** In [`report.md`](report.md):
   - Fill in the blanks: the public URL, the backup video, the team members and their contributions, the classmate's feedback and your change, and the line "Repeated by hand on the public app".
   - Three items are marked DRAFT: the sentence about the AI coding assistant, "One thing your buddy does well" and "One thing you would not trust it to decide". Rewrite them in your own words or confirm them, then remove the marks.
   - Say truthfully who did what, including the use of the AI coding assistant and how the video was made (see [`video_script.md`](video_script.md)). Check the course's policy on AI tools first, or ask the instructor.
   - The six boxes under "Submission check" are empty on purpose. Tick each one only after you have seen it yourself on the public app. Checked so far, on a developer's computer on 6 Dec 2026: both required cases work through the tool loop, the replay is labeled, and no file in the repository contains a key.
   - The limit is three pages. At 11 pt with one-inch margins the draft is about 2¾ pages, so check the length again after filling in the blanks. If it runs over, shorten check record 3 or the trace first. The full versions are in `scenario_checks.md`.
-- [ ] **12. The README.** Put the public address under "Try it".
+- [x] **12. The README.** Put the public address under "Try it".
 
 ## E · Submit
 

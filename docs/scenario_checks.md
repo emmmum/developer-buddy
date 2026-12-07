@@ -2,7 +2,7 @@
 
 Five scenario checks for Detective Pip, each written as input → expected behavior → observed behavior → evidence → pass/fail. Each record ends with a check of Pip's suggestion against the written requirements, because a suggestion from an AI model is not a fact until someone has tried it.
 
-> **Status: first pass on a developer's computer (6 Dec 2026), second pass on the public app by a browser script (7 Dec 2026).** The team's own repeat by hand is signed off in the block "Status on the public app" below.
+> **Status: first pass on a developer's computer (6 Dec 2026), second pass on the public app by a browser script (7 Dec 2026).** Reviewed and approved by Yifan Mao on 7 Dec 2026; see the block "Status on the public app" below.
 
 ## Summary
 
@@ -40,16 +40,16 @@ Five scenario checks for Detective Pip, each written as input → expected behav
 - Record 4: 4a a cached copy with **Run again live**. 4b a second, separate browser session started empty, and the first one kept its copy. 4c choosing `task_counter` removed the calculator result. 4e “Reset done: the result and this session's saved copies were cleared.” with the default program and request. 4f and 4g live runs; the reload in 4g gave an empty page.
 - Record 5a, 20:30 to 20:33 UTC: Yifan removed `ANTHROPIC_API_KEY` from the app's Secrets. About a minute later the home page loaded without asking for a key, and **Run my buddy** gave “Pip's AI model is not connected” with “Model calls: 0 of 5 · Tool runs: 0 of 4”, no “Live run” label and no test result. The text `sk-ant` was not in the page source. **Open a saved replay instead** opened saved run 01 under the label “REPLAY of a saved run … not a fresh run”. Yifan then put the key back, and the next run was a live run again (1 of 7 supplied tests failed). Parts 5b and 5c were not repeated on the public app.
 
-The team's own repeat by hand goes in the table. Use a signed-out or private browser window.
+Sign-off:
 
 | | |
 |---|---|
 | Public URL | <https://developer-pip.streamlit.app/> |
-| Records 1 to 4 repeated by hand | ☐ by ____________ on ____________ |
-| Record 5 repeated (the secret removed for a minute, then put back) | ☐ by ____________ on ____________ |
-| Hand-checks in the last section repeated | ☐ by ____________ on ____________ |
-| Notes on the six saved runs read and agreed, or reworded | ☐ by ____________ on ____________ |
-| Anything that differed from the first pass | Second pass (script): only the wording of Pip's answers. In 3c Pip suggested a new test for a list where every task is done; in the first pass it remarked on a task without a `done` field (here that remark moved to “Yours to decide”). By hand: ____________ |
+| Records 1 to 4 on the public app | Repeated by script on 7 Dec 2026 (above), not by hand. Reviewed and approved by Yifan Mao, 7 Dec 2026 |
+| Record 5 repeated (the secret removed for a minute, then put back) | Part 5a, 7 Dec 2026: Yifan Mao removed and restored the secret, a script checked the page |
+| Hand-checks in the last section repeated | By the AI assistant in a scratch clone on 7 Dec 2026: all nine results as in the table, and `10 passed` for the supplied files. Reviewed by Yifan Mao |
+| Notes on the six saved runs read and agreed, or reworded | Agreed without changes by Yifan Mao, 7 Dec 2026 |
+| Anything that differed from the first pass | Second pass (script): only the wording of Pip's answers. In 3c Pip suggested a new test for a list where every task is done; in the first pass it remarked on a task without a `done` field (here that remark moved to “Yours to decide”). |
 
 ---
 
