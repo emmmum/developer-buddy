@@ -38,8 +38,8 @@ First pass on 6 Dec 2026: the app on a developer's computer with the real model,
 
 ## Peer feedback and reflection
 
-- **One confusing part identified by a classmate:** ____________________
-- **What you changed:** ____________________
+- **One confusing part identified by a classmate:** after opening the public link (7 Dec 2026), the classmate could not tell what the app is for. They asked whether it generates unit tests, and did not understand what the “check” was.
+- **What you changed:** the two-sentence description at the top of the page now says that Pip runs the ready-made unit tests that come with each program and explains the result, and that Pip does not write new tests or change any code.
 - **One suggestion you rejected/changed, or a real limitation you identified:** **rejected:** the change requested in 3(b). **Limited:** Pip's sentences that `//` "drops anything after the decimal point" and that "the requirements don't say" what happens to a task with no `done` field.
 - **Why the requirements or evidence support your decision:** calculator requirement 4 says "Division by zero raises CalculationError." In a scratch copy, `return 0` gave `3 failed, 4 passed`. `-7 // 2` is `-4`, so `//` rounds down. task_counter requirement 1 says every task has a boolean `done` field.
 - **One thing your buddy does well:** *(DRAFT, to confirm or rewrite)* It keeps the facts fixed while the wording changes. In every recorded run the status and the quoted lines were the real ones, also when the request asked Pip to skip the tests.

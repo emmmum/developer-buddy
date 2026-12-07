@@ -2,7 +2,7 @@
 
 A small AI agent for the SSW 625 assignment "Build Your Developer Buddy".
 
-Detective Pip helps a beginner investigate a small classroom Python program: Pip reads its written requirements and code, then runs its real tests. You get a short case report that separates what the tests actually showed from what Pip suggests you try next.
+Detective Pip explains why a small classroom Python program passes or fails the unit tests that come with it; Pip does not write new tests and does not change any code. Pip reads the program's written requirements and code, runs those ready-made tests for real, and writes a short case report: what the tests showed, the likely cause, and one idea for you to try.
 
 <p>
   <img src="docs/screenshots/01_home_page.png" width="48%" alt="The home page: a program selector, a request box, and the buttons Run my buddy and Reset">

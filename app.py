@@ -26,9 +26,10 @@ import model_client
 SAVED_RUNS = Path(__file__).resolve().parent / "saved_runs"
 
 ABOUT = (
-    "Detective Pip helps a beginner investigate a small classroom Python program: Pip reads its written "
-    "requirements and code, then runs its real tests. You get a short case report that separates what the "
-    "tests actually showed from what Pip suggests you try next."
+    "Detective Pip explains why a small classroom Python program passes or fails the unit tests that "
+    "come with it; Pip does not write new tests and does not change any code. "
+    "Pip reads the program's written requirements and code, runs those ready-made tests for real, and "
+    "writes a short case report: what the tests showed, the likely cause, and one idea for you to try."
 )
 CASES = {
     "calculator": "calculator · a small Calculator class that adds, subtracts, multiplies and divides",
