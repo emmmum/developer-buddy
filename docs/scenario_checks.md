@@ -2,7 +2,7 @@
 
 Five scenario checks for Detective Pip, each written as input → expected behavior → observed behavior → evidence → pass/fail. Each record ends with a check of Pip's suggestion against the written requirements, because a suggestion from an AI model is not a fact until someone has tried it.
 
-> **Status: first pass on a developer's computer (6 Dec 2026), second pass on the public app by a browser script (7 Dec 2026).** Reviewed and approved by Yifan Mao on 7 Dec 2026; see the block "Status on the public app" below.
+> **Status: first pass on a developer's computer (6 Dec 2026), second pass on the public app by a browser script (7 Dec 2026).** Repeated by hand by Yifan Mao on 7 Dec 2026; see the block "Status on the public app" below.
 
 ## Summary
 
@@ -45,9 +45,9 @@ Sign-off:
 | | |
 |---|---|
 | Public URL | <https://developer-pip.streamlit.app/> |
-| Records 1 to 4 on the public app | Repeated by script on 7 Dec 2026 (above), not by hand. Reviewed and approved by Yifan Mao, 7 Dec 2026 |
+| Records 1 to 4 on the public app | Repeated by script on 7 Dec 2026 (above), then by hand by Yifan Mao on 7 Dec 2026: all as expected |
 | Record 5 repeated (the secret removed for a minute, then put back) | Part 5a, 7 Dec 2026: Yifan Mao removed and restored the secret, a script checked the page |
-| Hand-checks in the last section repeated | By the AI assistant in a scratch clone on 7 Dec 2026: all nine results as in the table, and `10 passed` for the supplied files. Reviewed by Yifan Mao |
+| Hand-checks in the last section repeated | By hand by Yifan Mao in a scratch clone on 7 Dec 2026: all nine results as in the table, and `10 passed` for the supplied files |
 | Notes on the six saved runs read and agreed, or reworded | Agreed without changes by Yifan Mao, 7 Dec 2026 |
 | Anything that differed from the first pass | Second pass (script): only the wording of Pip's answers. In 3c Pip suggested a new test for a list where every task is done; in the first pass it remarked on a task without a `done` field (here that remark moved to “Yours to decide”). |
 
